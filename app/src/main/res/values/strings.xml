@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Assignment_NoteApp</string>
+    <string name="tab_page1">Page 1</string>
+    <string name="tab_page2">Page 2</string>
+</resources>
