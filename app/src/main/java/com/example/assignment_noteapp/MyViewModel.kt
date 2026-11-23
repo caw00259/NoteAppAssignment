@@ -10,8 +10,16 @@ class MyViewModel : ViewModel() {
     val value: MutableLiveData<String>
         get() = _value
 
+    val notes = MutableLiveData<MutableList<String>>()
+
     init {
         _value.value = "default"
+        notes.value = mutableListOf()
     }
 
+    fun addNote(note: String) {
+        val currentNotes = notes.value ?: mutableListOf()
+        currentNotes.add(note)
+        notes.value = currentNotes
+    }
 }
