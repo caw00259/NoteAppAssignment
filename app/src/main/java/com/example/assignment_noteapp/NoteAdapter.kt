@@ -3,14 +3,17 @@ package com.example.assignment_noteapp
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 
-class NoteAdapter(initialNotes: List<String>) : RecyclerView.Adapter<NoteAdapter.NoteViewHolder>() {
+class NoteAdapter(initialNotes: List<String>, private val onEdit: (String) -> Unit, private val onDelete: (String) -> Unit) : RecyclerView.Adapter<NoteAdapter.NoteViewHolder>() {
     private var notes: List<String> = initialNotes
 
     class NoteViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val noteText: TextView = itemView.findViewById(R.id.noteText)
+        val editButton: Button = itemView.findViewById(R.id.editButton)
+        val deleteButton: Button = itemView.findViewById(R.id.deleteButton)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): NoteViewHolder {
@@ -20,7 +23,14 @@ class NoteAdapter(initialNotes: List<String>) : RecyclerView.Adapter<NoteAdapter
     }
 
     override fun onBindViewHolder(holder: NoteViewHolder, position: Int) {
-        holder.noteText.text = notes[position]
+        val note = notes[position]
+        holder.noteText.text = note
+        holder.editButton.setOnClickListener {
+            onEdit(note)
+        }
+        holder.deleteButton.setOnClickListener {
+            onDelete(note)
+        }
     }
 
     override fun getItemCount(): Int {
