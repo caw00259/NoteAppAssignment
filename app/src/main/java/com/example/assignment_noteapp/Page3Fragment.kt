@@ -4,6 +4,8 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
+import android.widget.DatePicker
 import android.widget.EditText
 import android.widget.TextView
 import androidx.fragment.app.Fragment
@@ -22,6 +24,35 @@ class Page3Fragment : Fragment() {
         val recyclerView = view.findViewById<RecyclerView>(R.id.recyclerView)
         val emptyMessage = view.findViewById<TextView>(R.id.emptyMessage)
         val searchInput = view.findViewById<EditText>(R.id.searchInput)
+        val filterDatePicker = view.findViewById<DatePicker>(R.id.filterDatePicker)
+        val filterDateButton = view.findViewById<Button>(R.id.filterDateButton)
+        val clearFilterButton = view.findViewById<Button>(R.id.clearFilterButton)
+        var selectedFilterDate: String? = null
+
+
+        fun applyFilters() {
+            val searchText = searchInput.text.toString()
+            val currentNotes = viewModel.notes.value ?: emptyList()
+            val filteredNotes = currentNotes.filter { note ->
+                val matchesSearch = note.contains(searchText, ignoreCase = true)
+                val matchesDate = selectedFilterDate == null || note.startsWith("$selectedFilterDate:")
+                matchesSearch && matchesDate
+            }
+
+            noteAdapter.updateNotes(filteredNotes)
+
+            if (filteredNotes.isEmpty()) {
+                emptyMessage.visibility = View.VISIBLE
+                emptyMessage.text = if (currentNotes.isEmpty()) {
+                    "You haven't saved any notes yet."
+                } else {
+                    "No matching notes found."
+                }
+            } else {
+                emptyMessage.visibility = View.GONE
+            }
+        }
+
 
         recyclerView.layoutManager = LinearLayoutManager(requireContext())
 
@@ -29,24 +60,7 @@ class Page3Fragment : Fragment() {
         recyclerView.adapter = noteAdapter
 
         viewModel.notes.observe(viewLifecycleOwner) { notes ->
-            val searchText = searchInput.text.toString()
-
-            val filteredNotes = notes.filter { note ->
-                note.contains(searchText, ignoreCase = true)
-            }
-
-            noteAdapter.updateNotes(filteredNotes)
-
-            if (filteredNotes.isEmpty()) {
-                emptyMessage.visibility = View.VISIBLE
-                emptyMessage.text = if (searchText.isEmpty()){
-                    "You haven't saved any notes yet"
-                }else{
-                    "No matching notes found"
-                }
-            } else {
-                emptyMessage.visibility = View.GONE
-            }
+            applyFilters()
         }
 
 
@@ -55,28 +69,27 @@ class Page3Fragment : Fragment() {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
 
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                val searchText = s.toString()
-                val currentNotes = viewModel.notes.value ?: emptyList()
-                val filteredNotes = currentNotes.filter { note ->
-                    note.contains(searchText, ignoreCase = true)
-                }
-
-                noteAdapter.updateNotes(filteredNotes)
-
-                if (filteredNotes.isEmpty()) {
-                    emptyMessage.visibility = View.VISIBLE
-                    emptyMessage.text = if (searchText.isEmpty()) {
-                        "You haven't saved any notes yet."
-                    } else {
-                        "No matching notes found."
-                    }
-                } else {
-                    emptyMessage.visibility = View.GONE
-                }
+                applyFilters()
             }
 
             override fun afterTextChanged(s: android.text.Editable?) {}
         })
+
+        filterDateButton.setOnClickListener {
+            filterDatePicker.visibility = View.VISIBLE
+        }
+
+        filterDatePicker.init(filterDatePicker.year, filterDatePicker.month, filterDatePicker.dayOfMonth) { _, year, month, dayOfMonth ->
+            selectedFilterDate = "$dayOfMonth/${month + 1}/$year"
+            applyFilters()
+        }
+
+        clearFilterButton.setOnClickListener {
+            selectedFilterDate = null
+            filterDatePicker.visibility = View.GONE
+            applyFilters()
+        }
+
         return view
     }
 }
