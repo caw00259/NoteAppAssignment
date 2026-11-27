@@ -2,13 +2,17 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:padding="20dp">
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Selected date:"
-        android:textSize="20sp" />
+        android:text="Selected date"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="@color/black"
+        android:layout_marginBottom="6dp" />
 
     <TextView
         android:id="@+id/textView"
@@ -16,35 +20,48 @@
         android:layout_height="wrap_content"
         android:text="No date selected"
         android:textSize="18sp"
-        android:paddingBottom="24dp" />
+        android:textColor="#6750A4"
+        android:textStyle="bold"
+        android:background="#F0EBF8"
+        android:padding="14dp"
+        android:layout_marginBottom="24dp" />
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Enter your note:"
-        android:textSize="20sp" />
+        android:text="Enter your note"
+        android:textSize="26sp"
+        android:textColor="@color/black" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Your note"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="@color/black"
+        android:layout_marginBottom="8dp" />
 
     <EditText
         android:id="@+id/noteInput"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Write your note here"
-        android:inputType="textMultiLine"
-        android:minLines="4"
-        android:gravity="top" />
+        android:hint="Write your note here..."
+        android:inputType="textMultiLine|textCapSentences"
+        android:minLines="6"
+        android:gravity="top|start"
+        android:padding="14dp"
+        android:background="@android:drawable/edit_text"
+        android:layout_marginBottom="20dp" />
 
     <Button
         android:id="@+id/saveButton"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Save Note" />
-
-
-    <!-- <TextView
-        android:id="@+id/textView"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Fragment 2"/> -->
-
+        android:layout_height="52dp"
+        android:text="Save Note"
+        android:textColor="#FFFFFF"
+        android:textAllCaps="false"
+        android:textStyle="bold"
+        android:backgroundTint="#6750A4" />
 
 </LinearLayout>

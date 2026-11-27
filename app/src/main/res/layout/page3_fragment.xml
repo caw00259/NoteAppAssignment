@@ -9,9 +9,17 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="My Saved Notes"
-        android:textSize="24sp"
+        android:textSize="26sp"
         android:textStyle="bold"
-        android:paddingBottom="16dp" />
+        android:textColor="@color/black" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="View and organise your saved notes"
+        android:textSize="14sp"
+        android:textColor="#777777"
+        android:layout_marginBottom="16dp" />
 
     <EditText
         android:id="@+id/searchInput"
@@ -20,8 +28,19 @@
         android:hint="Search your notes..."
         android:inputType="text"
         android:drawableStart="@android:drawable/ic_menu_search"
+        android:drawablePadding="8dp"
         android:padding="12dp"
+        android:background="@android:drawable/edit_text"
         android:layout_marginBottom="12dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Filter your notes"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="@color/black"
+        android:layout_marginBottom="6dp" />
 
     <DatePicker
         android:id="@+id/filterDatePicker"
@@ -34,15 +53,24 @@
     <Button
         android:id="@+id/filterDateButton"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Filter by Date" />
+        android:layout_height="52dp"
+        android:text="Filter by Date"
+        android:textColor="#FFFFFF"
+        android:textAllCaps="false"
+        android:textStyle="bold"
+        android:backgroundTint="#6750A4"
+        android:layout_marginBottom="8dp" />
 
     <Button
         android:id="@+id/clearFilterButton"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Show All Notes" />
-
+        android:layout_height="52dp"
+        android:text="Show All Notes"
+        android:textColor="#6750A4"
+        android:textAllCaps="false"
+        android:textStyle="bold"
+        android:backgroundTint="#EAE4F5"
+        android:layout_marginBottom="12dp" />
 
 
     <TextView
@@ -51,6 +79,7 @@
         android:layout_height="wrap_content"
         android:text="You haven't saved any notes yet."
         android:textSize="16sp"
+        android:padding="8dp"
         android:visibility="visible" />
 
     <androidx.recyclerview.widget.RecyclerView
