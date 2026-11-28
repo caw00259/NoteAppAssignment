@@ -39,6 +39,8 @@ class Page3Fragment : Fragment() {
                 val matchesSearch = note.contains(searchText, ignoreCase = true)
                 val matchesDate = selectedFilterDate == null || note.startsWith("$selectedFilterDate:")
                 matchesSearch && matchesDate
+            }.sortedByDescending { note ->
+                viewModel.isNotePinned(note)
             }
 
             noteAdapter.updateNotes(filteredNotes)
@@ -58,11 +60,17 @@ class Page3Fragment : Fragment() {
 
         recyclerView.layoutManager = LinearLayoutManager(requireContext())
 
-        noteAdapter = NoteAdapter(emptyList() , onEdit = { note ->
+        noteAdapter = NoteAdapter(emptyList(), onEdit = { note ->
                 showEditDialog(note)
             }, onDelete = { note ->
                 showDeleteDialog(note)
-            })
+            }, onPin = { note ->
+                viewModel.togglePin(note)
+                applyFilters()
+            }, isPinned = { note ->
+                viewModel.isNotePinned(note)
+            }
+        )
 
         recyclerView.adapter = noteAdapter
 

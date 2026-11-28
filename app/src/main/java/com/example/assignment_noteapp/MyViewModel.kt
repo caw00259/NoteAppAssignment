@@ -18,11 +18,15 @@ class MyViewModel(application: Application) : AndroidViewModel(application) {
         get() = _value
 
     val notes = MutableLiveData<MutableList<String>>()
+    private val pinnedNotes = mutableSetOf<String>()
 
     init {
         _value.value = "default"
         val savedNotes = preferences.getStringSet("saved_notes", emptySet()) ?: emptySet()
         notes.value = savedNotes.toMutableList()
+
+        val savedPinnedNotes = preferences.getStringSet("pinned_notes", emptySet()) ?: emptySet()
+        pinnedNotes.addAll(savedPinnedNotes)
     }
 
     fun addNote(note: String) {
@@ -37,6 +41,12 @@ class MyViewModel(application: Application) : AndroidViewModel(application) {
         val index = updatedNotes.indexOf(oldNote)
         if (index != -1) {
             updatedNotes[index] = newNote
+
+            if (pinnedNotes.remove(oldNote)) {
+                pinnedNotes.add(newNote)
+                preferences.edit().putStringSet("pinned_notes", pinnedNotes.toSet()).apply()
+            }
+
             notes.value = updatedNotes
             saveNotes(updatedNotes)
         }
@@ -45,8 +55,28 @@ class MyViewModel(application: Application) : AndroidViewModel(application) {
     fun deleteNote(note: String) {
         val updatedNotes = notes.value?.toMutableList() ?: mutableListOf()
         updatedNotes.remove(note)
+
+        pinnedNotes.remove(note)
+        preferences.edit().putStringSet("pinned_notes", pinnedNotes.toSet()).apply()
+
         notes.value = updatedNotes
         saveNotes(updatedNotes)
+    }
+
+    fun togglePin(note: String) {
+        if (pinnedNotes.contains(note)) {
+            pinnedNotes.remove(note)
+        } else {
+            pinnedNotes.add(note)
+        }
+
+        preferences.edit()
+            .putStringSet("pinned_notes", pinnedNotes.toSet())
+            .apply()
+    }
+
+    fun isNotePinned(note: String): Boolean {
+        return pinnedNotes.contains(note)
     }
 
     private fun saveNotes(updatedNotes: List<String>) {
